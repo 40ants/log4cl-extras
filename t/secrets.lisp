@@ -12,7 +12,8 @@
                 #:has-plist-entries
                 #:_)
   (:import-from #:log4cl-extras/secrets
-                #:make-secrets-replacer)
+                #:make-secrets-replacer
+                #:with-secrets)
   (:import-from #:log4cl-extras/error
                 #:placeholder-name
                 #:placeholder-p)
@@ -76,3 +77,101 @@
                  :blah))
         (ok (equal (second result)
                    (list (cons "Authorization" "OAuth #<secret value>"))))))))
+
+
+;; A fake token. Never use a real one in tests.
+(defparameter +fake-token+
+  "TEST-SECRET-TOKEN-XYZ")
+
+
+(defun request-with-arg (arg)
+  "Imitates a request which keeps ARG alive during the backtrace
+   rendering, so the renderer will see it as an argument of this frame."
+  (let ((backtrace
+          (log4cl-extras/error:print-backtrace :stream nil)))
+    ;; Referencing arg after the call, to keep it
+    ;; alive during the backtrace rendering:
+    (list backtrace arg)))
+
+
+(deftest test-secrets-replacer-replaces-secrets-in-nested-conses
+  ;; Regression test for the production incident, where the token
+  ;; was passed as ("Authorization" . "token") and was not replaced,
+  ;; because the replacer checked only the top-level arguments.
+  (let ((remover (make-secrets-replacer :secrets (list +fake-token+))))
+    (testing "Secret in a dotted cons should be replaced with a placeholder"
+      (multiple-value-bind (func-name result)
+          (funcall remover
+                   'make-request
+                   (list (cons "Authorization" +fake-token+)))
+        (declare (ignore func-name))
+        (let ((arg (first result)))
+          (ok (equal (first arg)
+                     "Authorization"))
+          (ok (placeholder-p (rest arg)))
+          (ok (string= (placeholder-name (rest arg))
+                       "secret value")))))
+
+    (testing "Secrets nested deeper in the list of arguments should be replaced"
+      (multiple-value-bind (func-name result)
+          (funcall remover
+                   'make-request
+                   (list :headers
+                         (list (cons "Authorization" +fake-token+)
+                               (cons "Content-Type" "application/json"))))
+        (declare (ignore func-name))
+        (let ((headers (getf result
+                             :headers)))
+          (ok (placeholder-p
+               (rest (assoc "Authorization" headers
+                            :test #'string=))))
+          (ok (equal (rest (assoc "Content-Type" headers
+                                  :test #'string=))
+                     "application/json")))))
+
+    (testing "Secret inside a longer string in a cons should be replaced"
+      (multiple-value-bind (func-name result)
+          (funcall remover
+                   'make-request
+                   (list (cons "Authorization"
+                               (concatenate 'string
+                                            "bearer "
+                                            +fake-token+))))
+        (declare (ignore func-name))
+        (ok (equal (rest (first result))
+                   "bearer #<secret value>"))))))
+
+
+(deftest test-with-secrets-masks-token-in-cons-argument
+  ;; This is the situation from the production, where a bot's token
+  ;; was passed to an HTTP library inside the headers alist and leaked
+  ;; into the traceback after an API error.
+  (let ((backtrace
+          (first
+           (with-secrets (+fake-token+)
+             (request-with-arg (list (cons "Authorization"
+                                           +fake-token+)))))))
+    (testing "Backtrace should be rendered"
+      (ok (search "Traceback (most recent call last):"
+                  backtrace)))
+
+    (testing "Header's name should be printed"
+      (ok (search "Authorization" backtrace)))
+
+    (testing "But the token should not appear in the output"
+      (ok (not (search +fake-token+ backtrace))))))
+
+
+(deftest test-with-secrets-masks-token-in-plain-argument
+  ;; A plain string argument, equal to the secret, should be
+  ;; replaced as before.
+  (let ((backtrace
+          (first
+           (with-secrets (+fake-token+)
+             (request-with-arg +fake-token+)))))
+    (testing "Backtrace should be rendered"
+      (ok (search "Traceback (most recent call last):"
+                  backtrace)))
+
+    (testing "And the token should not appear in the output"
+      (ok (not (search +fake-token+ backtrace))))))

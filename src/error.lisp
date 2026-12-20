@@ -254,11 +254,25 @@ how to not log secret values.
 
 (defun format-frame (stream idx call args file line &key
                                                     (max-call-length *max-call-length*))
-  (flet ((safe-to-string (item)
+  (labels ((safe-to-string (item)
            (handler-case (format nil "~S" item)
              (error (another-condition)
-               (format stream "[unable to format because of ~S]"
-                       another-condition)))))
+               ;; We are not printing the condition itself, because
+               ;; its report might include the value we were trying
+               ;; to print. This way a secret value from the frame's
+               ;; arguments could leak into the log.
+               (format nil "[unable to format because of ~S]"
+                       (type-of another-condition)))))
+         (prepare-item (item)
+           ;; Each item should be stringified first, to make sure,
+           ;; no non-string object reaches REMOVE-NEWLINES and
+           ;; LIMIT-LENGTH functions. Newlines and length limit
+           ;; are applied to keep every line of the traceback
+           ;; short and single-line, because otherwise some log
+           ;; collectors can discard the whole log entry.
+           (limit-length (remove-newlines
+                          (safe-to-string item))
+                         max-call-length)))
     ;; If file is unknown, then we'll output "unknown"
     ;; Line printed only if it is known.
     (format stream "~4@A File \"~A\"~@[, line ~A~]
@@ -269,11 +283,8 @@ how to not log secret values.
             (or file
                 "unknown")
             line
-            (limit-length (remove-newlines
-                           ;; we need to format, because call will return a symbol or a list
-                           (safe-to-string call))
-                          max-call-length)
-            (mapcar #'safe-to-string
+            (prepare-item call)
+            (mapcar #'prepare-item
                     args))))
 
 
@@ -351,8 +362,13 @@ how to not log secret values.
               (funcall format-condition stream condition)
               (fresh-line stream)))
         (error (another-condition)
-          (format stream "Unable to get traceback because of another error during printing:~%~A"
-                  another-condition))))))
+          ;; We are not printing the condition itself, because its
+          ;; report might include the data of the stack frames, for
+          ;; example, a secret value on which some args-filter or
+          ;; the frame renderer failed. Type of the condition is
+          ;; enough to investigate the problem.
+          (format stream "Unable to get traceback because of another error during printing:~%~S"
+                  (type-of another-condition)))))))
 
 
 (defun call-with-log-unhandled (thunk &key
