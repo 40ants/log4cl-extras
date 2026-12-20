@@ -96,7 +96,7 @@ Also, [`setup`][74de] allows to change log levels for different loggers:
 
 <a id="x-28LOG4CL-EXTRAS-2FCONFIG-3ASETUP-20FUNCTION-29"></a>
 
-### [function](1235) `log4cl-extras/config:setup` config
+### [function](aeef) `log4cl-extras/config:setup` config
 
 Setup loggers and appenders via confg.
 
@@ -146,11 +146,11 @@ inside a package and other items are params for a nested [`setup`][74de] call.
 
 <a id="x-28LOG4CL-EXTRAS-2FPLAIN-3APLAIN-LAYOUT-20CLASS-29"></a>
 
-### [class](a974) `log4cl-extras/plain:plain-layout` (layout)
+### [class](4c3b) `log4cl-extras/plain:plain-layout` (layout)
 
 <a id="x-28LOG4CL-EXTRAS-2FJSON-3AJSON-LAYOUT-20CLASS-29"></a>
 
-### [class](d207) `log4cl-extras/json:json-layout` (layout)
+### [class](c463) `log4cl-extras/json:json-layout` (layout)
 
 <a id="x-28LOG4CL-EXTRAS-2FCONTEXT-3A-3A-40CONTEXT-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -189,7 +189,7 @@ CL-USER> (log4cl-extras/context:with-fields (:request-id 42)
 
 <a id="x-28LOG4CL-EXTRAS-2FCONTEXT-3AWITH-FIELDS-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29"></a>
 
-### [macro](5db2) `log4cl-extras/context:with-fields` (&rest fields) &body body
+### [macro](84c1) `log4cl-extras/context:with-fields` (&rest fields) &body body
 
 Captures content of given fields into a dynamic variable.
 
@@ -198,7 +198,7 @@ inside the [`with-fields`][b464] body.
 
 <a id="x-28LOG4CL-EXTRAS-2FCONTEXT-3AGET-FIELDS-20FUNCTION-29"></a>
 
-### [function](c373) `log4cl-extras/context:get-fields`
+### [function](b622) `log4cl-extras/context:get-fields`
 
 Returns an alist of all fields defined using [`with-fields`][b464] macro in the current stack.
 
@@ -302,19 +302,19 @@ how to not log secret values.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3A-2AMAX-TRACEBACK-DEPTH-2A-20-28VARIABLE-29-29"></a>
 
-### [variable](ba03) `log4cl-extras/error:*max-traceback-depth*` 10
+### [variable](720f) `log4cl-extras/error:*max-traceback-depth*` 10
 
 Keeps default value for traceback depth logged by [`with-log-unhandled`][3fd6] macro
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3A-2AMAX-CALL-LENGTH-2A-20-28VARIABLE-29-29"></a>
 
-### [variable](03ac) `log4cl-extras/error:*max-call-length*` 100
+### [variable](4e34) `log4cl-extras/error:*max-call-length*` 100
 
 The max length of each line in a traceback. It is useful to limit it because otherwise some log collectors can discard the whole log entry.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3A-2AARGS-FILTERS-2A-20-28VARIABLE-29-29"></a>
 
-### [variable](4c5a) `log4cl-extras/error:*args-filters*` nil
+### [variable](b841) `log4cl-extras/error:*args-filters*` nil
 
 Add to this variable functions of two arguments to change arguments before they will be dumped
 as part of the backtrace to the log.
@@ -324,7 +324,7 @@ from multiple threads.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3A-2AARGS-FILTER-CONSTRUCTORS-2A-20-28VARIABLE-29-29"></a>
 
-### [variable](8d8f) `log4cl-extras/error:*args-filter-constructors*` nil
+### [variable](6856) `log4cl-extras/error:*args-filter-constructors*` nil
 
 Add to this variable functions of zero arguments. Each function should return an argument filter
 function suitable for using in the [`*args-filters*`][c7a0] variable.
@@ -338,7 +338,7 @@ In this case it will create a new secret replacer for every backtrace to be proc
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3AWITH-LOG-UNHANDLED-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29"></a>
 
-### [macro](6eee) `log4cl-extras/error:with-log-unhandled` (&key (depth \*max-traceback-depth\*) (errors-to-ignore nil)) &body body
+### [macro](9e25) `log4cl-extras/error:with-log-unhandled` (&key (depth \*max-traceback-depth\*) (errors-to-ignore nil)) &body body
 
 Logs any `ERROR` condition signaled from the body. Logged message will have a "traceback" field.
 
@@ -347,7 +347,7 @@ Errors matching (typep err <each-of errors-to-ignore>) will not be logged as "Un
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3APRINT-BACKTRACE-20FUNCTION-29"></a>
 
-### [function](5afa) `log4cl-extras/error:print-backtrace` &key (stream \*debug-io\*) (condition nil) (depth \*max-traceback-depth\*) (max-call-length \*max-call-length\*) (args-filters (get-current-args-filters)) (format-condition #'format-condition-object)
+### [function](8d7c) `log4cl-extras/error:print-backtrace` &key (stream \*debug-io\*) (condition nil) (depth \*max-traceback-depth\*) (max-call-length \*max-call-length\*) (args-filters (get-current-args-filters)) (format-condition #'format-condition-object)
 
 A helper to print backtrace. Could be useful to out backtrace
 at places other than logs, for example at a web page.
@@ -364,7 +364,7 @@ function of two arguments: `(stream condition)`.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3AMAKE-ARGS-FILTER-20FUNCTION-29"></a>
 
-### [function](6ad4) `log4cl-extras/error:make-args-filter` predicate placeholder
+### [function](4118) `log4cl-extras/error:make-args-filter` predicate placeholder
 
 Returns a function, suitable to be used in [`*args-filters*`][c7a0] variable.
 
@@ -373,7 +373,7 @@ and if it returns T, then argument will be replaced with `PLACEHOLDER`.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3APLACEHOLDER-20CLASS-29"></a>
 
-### [class](91f1) `log4cl-extras/error:placeholder` ()
+### [class](89fe) `log4cl-extras/error:placeholder` ()
 
 Objects of this class can be used as replacement to arguments in a backtrace.
 
@@ -385,7 +385,7 @@ Placeholders should be created with [`make-placeholder`][de65] function.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3AMAKE-PLACEHOLDER-20FUNCTION-29"></a>
 
-### [function](7ffc) `log4cl-extras/error:make-placeholder` name
+### [function](4910) `log4cl-extras/error:make-placeholder` name
 
 Creates a placeholder for some secret value or omitted argument.
 
@@ -399,11 +399,11 @@ placeholders to remove sensitive information from logs.
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3APLACEHOLDER-P-20FUNCTION-29"></a>
 
-### [function](f0e7) `log4cl-extras/error:placeholder-p` obj
+### [function](c07b) `log4cl-extras/error:placeholder-p` obj
 
 <a id="x-28LOG4CL-EXTRAS-2FERROR-3APLACEHOLDER-NAME-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-20LOG4CL-EXTRAS-2FERROR-3APLACEHOLDER-29-29"></a>
 
-### [reader](df2e) `log4cl-extras/error:placeholder-name` (placeholder) (:name)
+### [reader](9855) `log4cl-extras/error:placeholder-name` (placeholder) (:name)
 
 <a id="x-28LOG4CL-EXTRAS-2FSECRETS-3A-3A-40KEEPING-SECRETS-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -742,7 +742,7 @@ CL-USER> (setf log4cl-extras/error:*args-filters*
 ```
 <a id="x-28LOG4CL-EXTRAS-2FSECRETS-3AMAKE-SECRETS-REPLACER-20FUNCTION-29"></a>
 
-### [function](e613) `log4cl-extras/secrets:make-secrets-replacer` &key secrets
+### [function](36ad) `log4cl-extras/secrets:make-secrets-replacer` &key secrets
 
 Returns a function which can be used to filter backtrace arguments.
 
@@ -758,7 +758,7 @@ Values of this list should be either strings or `SECRET-VALUES:SECRET-VALUE` ins
 
 <a id="x-28LOG4CL-EXTRAS-2FSECRETS-3AWITH-SECRETS-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29"></a>
 
-### [macro](7cf1) `log4cl-extras/secrets:with-secrets` (&rest secret-values) &body body
+### [macro](7349) `log4cl-extras/secrets:with-secrets` (&rest secret-values) &body body
 
 If any exception will happen during the body execution and be logged by
 [`log4cl-extras/error:with-log-unhandled`][3fd6] macro, listed `SECRET-VALUES` will be replaced by placeholders.
@@ -782,23 +782,23 @@ To debug logging errors interactively, you can set [`*debug-on-error*`][8400] va
 
 <a id="x-28LOG4CL-EXTRAS-2FAPPENDERS-3ASTABLE-DAILY-FILE-APPENDER-20CLASS-29"></a>
 
-### [class](5638) `log4cl-extras/appenders:stable-daily-file-appender` (dont-disable-mixin daily-file-appender)
+### [class](a2d7) `log4cl-extras/appenders:stable-daily-file-appender` (dont-disable-mixin daily-file-appender)
 
 <a id="x-28LOG4CL-EXTRAS-2FAPPENDERS-3ASTABLE-FILE-APPENDER-20CLASS-29"></a>
 
-### [class](df11) `log4cl-extras/appenders:stable-file-appender` (dont-disable-mixin file-appender)
+### [class](8777) `log4cl-extras/appenders:stable-file-appender` (dont-disable-mixin file-appender)
 
 <a id="x-28LOG4CL-EXTRAS-2FAPPENDERS-3ASTABLE-THIS-CONSOLE-APPENDER-20CLASS-29"></a>
 
-### [class](0bfb) `log4cl-extras/appenders:stable-this-console-appender` (dont-disable-mixin this-console-appender)
+### [class](a472) `log4cl-extras/appenders:stable-this-console-appender` (dont-disable-mixin this-console-appender)
 
 <a id="x-28LOG4CL-EXTRAS-2FAPPENDERS-3ADONT-DISABLE-MIXIN-20CLASS-29"></a>
 
-### [class](e897) `log4cl-extras/appenders:dont-disable-mixin` ()
+### [class](f086) `log4cl-extras/appenders:dont-disable-mixin` ()
 
 <a id="x-28LOG4CL-EXTRAS-2FAPPENDERS-3A-2ADEBUG-ON-ERROR-2A-20-28VARIABLE-29-29"></a>
 
-### [variable](974a) `log4cl-extras/appenders:*debug-on-error*` nil
+### [variable](1d5d) `log4cl-extras/appenders:*debug-on-error*` nil
 
 When T, then `INVOKE-DEBUGGER` will be called in case of any error during logging the message.
 
@@ -822,29 +822,29 @@ When T, then `INVOKE-DEBUGGER` will be called in case of any error during loggin
 [fa0e]: https://40ants.com/log4cl-extras/#x-28LOG4CL-EXTRAS-2FSECRETS-3AWITH-SECRETS-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29
 [8f00]: https://github.com/40ants/log4cl-extras
 [b509]: https://github.com/40ants/log4cl-extras/actions
-[974a]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/appenders.lisp#L17
-[e897]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/appenders.lisp#L21
-[0bfb]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/appenders.lisp#L25
-[5638]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/appenders.lisp#L29
-[df11]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/appenders.lisp#L33
-[1235]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/config.lisp#L211
-[c373]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/context.lisp#L62
-[5db2]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/context.lisp#L78
-[ba03]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L152
-[03ac]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L155
-[4c5a]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L158
-[8d8f]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L172
-[5afa]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L296
-[6eee]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L376
-[91f1]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L394
-[df2e]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L395
-[7ffc]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L413
-[f0e7]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L428
-[6ad4]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/error.lisp#L432
-[d207]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/json.lisp#L54
-[a974]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/plain.lisp#L77
-[e613]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/secrets.lisp#L399
-[7cf1]: https://github.com/40ants/log4cl-extras/blob/eac06804728335f9e82f84ed952c001907469617/src/secrets.lisp#L458
+[1d5d]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/appenders.lisp#L17
+[f086]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/appenders.lisp#L21
+[a472]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/appenders.lisp#L25
+[a2d7]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/appenders.lisp#L29
+[8777]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/appenders.lisp#L33
+[aeef]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/config.lisp#L211
+[b622]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/context.lisp#L62
+[84c1]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/context.lisp#L78
+[720f]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L152
+[4e34]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L155
+[b841]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L158
+[6856]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L172
+[8d7c]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L307
+[9e25]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L392
+[89fe]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L410
+[9855]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L411
+[4910]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L429
+[c07b]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L444
+[4118]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/error.lisp#L448
+[c463]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/json.lisp#L54
+[4c3b]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/plain.lisp#L77
+[36ad]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/secrets.lisp#L399
+[7349]: https://github.com/40ants/log4cl-extras/blob/a028ebf7132f4474e5c9e488a29853dd95ddff9f/src/secrets.lisp#L458
 [d7d4]: https://github.com/40ants/log4cl-extras/issues
 [d1aa]: https://github.com/fukamachi/lack/
 [2c00]: https://quickdocs.org/40ants-doc

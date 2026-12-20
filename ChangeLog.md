@@ -2,6 +2,20 @@
 
 # ChangeLog
 
+<a id="x-28LOG4CL-EXTRAS-2FCHANGELOG-3A-3A-7C0-2E12-2E1-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
+
+## 0.12.1 (2026-12-20)
+
+<a id="fixed"></a>
+
+### Fixed
+
+Now, when traceback rendering fails on some frame, the log contains only a short note with the type of the failure's condition. Previously, the whole condition was printed and its message could include the frame's data. This way, a secret value, embeded into a cons like `("Authorization" . "token")`, could leak into the log together with the note `Unable to get traceback because of another error during printing`.
+
+The same change was applied to the note `[unable to format because of ...]`, printed for unrenderable arguments.
+
+Also, frame's arguments are now processed in the same way as the function's name: each argument is stringified and only then `remove-newlines` and `limit-length` are applied. Previously, a multiline argument could break the traceback format and long arguments were not truncated.
+
 <a id="x-28LOG4CL-EXTRAS-2FCHANGELOG-3A-3A-7C0-2E12-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
 ## 0.12.0 (2026-01-09)
